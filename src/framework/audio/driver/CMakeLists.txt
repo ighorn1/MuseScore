@@ -104,6 +104,13 @@ elseif(OS_IS_WASM)
         platform/web/webaudiochannel.cpp
         platform/web/webaudiochannel.h
     )
+elseif(OS_IS_ANDROID)
+    target_sources(muse_audio_driver PRIVATE
+        platform/android/androidaudiodriver.cpp
+        platform/android/androidaudiodriver.h
+    )
+
+    target_link_libraries(muse_audio_driver PRIVATE OpenSLES)
 endif()
 
 target_link_libraries(muse_audio_driver PRIVATE muse_audio_common)
