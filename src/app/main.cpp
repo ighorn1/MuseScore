@@ -102,6 +102,12 @@ int main(int argc, char** argv)
     }
 #endif
 
+#ifdef Q_OS_ANDROID
+    // Enable touch-friendly settings for Android
+    qputenv("QT_QUICK_CONTROLS_MOBILE", "1");
+    qputenv("QT_AUTO_SCREEN_SCALE_FACTOR", "1");
+#endif
+
 #ifdef Q_OS_WIN
     // NOTE: There are some problems with rendering the application window on some integrated graphics processors
     //       see https://github.com/musescore/MuseScore/issues/8270
@@ -121,7 +127,7 @@ int main(int argc, char** argv)
     QCoreApplication::setOrganizationDomain("musescore.org");
     QCoreApplication::setApplicationVersion(MUSE_APP_VERSION);
 
-#if !defined(Q_OS_WIN) && !defined(Q_OS_DARWIN) && !defined(Q_OS_WASM)
+#if !defined(Q_OS_WIN) && !defined(Q_OS_DARWIN) && !defined(Q_OS_WASM) && !defined(Q_OS_ANDROID)
     // Any OS that uses Freedesktop.org Desktop Entry Specification (e.g. Linux, BSD)
 #ifndef MUSE_APP_INSTALL_SUFFIX
 #define MUSE_APP_INSTALL_SUFFIX ""

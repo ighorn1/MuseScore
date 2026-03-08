@@ -94,6 +94,19 @@ if(CC_IS_MINGW)
     add_compile_definitions(_UNICODE UNICODE)
 endif()
 
+# Android-specific
+if(OS_IS_ANDROID)
+    add_compile_definitions(OS_IS_ANDROID)
+
+    # Android requires position-independent code
+    set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
+    # Android API level
+    if(NOT ANDROID_NATIVE_API_LEVEL)
+        set(ANDROID_NATIVE_API_LEVEL 26)
+    endif()
+endif()
+
 # Wasm-specific
 if(CC_IS_EMCC)
 

@@ -53,6 +53,7 @@ set(MUSESCORE_BUILD_CONFIGURATION "app" CACHE STRING "Build configuration")
 # - app             - for desktop app
 # - app-portable    - for desktop portable app (Windows build for PortableApps.com)
 # - app-web         - for web app (experimental for internal use)
+# - app-android     - for Android app (experimental)
 # - vtest           - for visual tests (for CI)
 # - utest           - for unit tests (for CI)
 
@@ -244,6 +245,13 @@ endif(OS_IS_LIN)
 if (OS_IS_WIN)
     include(packaging/Windows/SetupWindowsPackaging)
 endif(OS_IS_WIN)
+
+if (OS_IS_ANDROID)
+    message(STATUS "Android build configuration active")
+    message(STATUS "  ABI: ${ANDROID_ABI}")
+    message(STATUS "  Platform: ${ANDROID_PLATFORM}")
+    message(STATUS "  NDK: ${ANDROID_NDK}")
+endif()
 
 ###########################################
 # Add VTest

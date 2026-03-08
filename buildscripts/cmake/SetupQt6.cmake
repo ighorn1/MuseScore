@@ -53,7 +53,7 @@ set(QT_LIBRARIES
     Qt::Core5Compat
 )
 
-if(NOT OS_IS_WASM)
+if(NOT OS_IS_WASM AND NOT OS_IS_ANDROID)
 
     list(APPEND qt_components NetworkAuth)
     list(APPEND QT_LIBRARIES Qt::NetworkAuth)
@@ -65,6 +65,11 @@ endif()
 if(OS_IS_LIN)
     list(APPEND qt_components DBus)
     list(APPEND QT_LIBRARIES Qt::DBus)
+endif()
+
+if(OS_IS_ANDROID)
+    list(APPEND qt_components OpenGL)
+    list(APPEND QT_LIBRARIES Qt::OpenGL)
 endif()
 
 if (QT_ADD_CONCURRENT)

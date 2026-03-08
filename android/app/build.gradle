@@ -1,0 +1,74 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// MuseScore Studio - Android App Module
+
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'org.musescore.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "org.musescore.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "4.5.0"
+
+        ndk {
+            abiFilters 'arm64-v8a', 'x86_64'
+        }
+
+        externalNativeBuild {
+            cmake {
+                arguments "-DMUSESCORE_BUILD_CONFIGURATION=app-android",
+                          "-DANDROID_STL=c++_shared",
+                          "-DQT_HOST_PATH=${System.getenv('QT_HOST_PATH') ?: ''}",
+                          "-DCMAKE_FIND_ROOT_PATH=${System.getenv('QT_ANDROID_PATH') ?: ''}"
+                targets "mscore"
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            debuggable true
+            jniDebuggable true
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file("${project.rootDir}/../CMakeLists.txt")
+            version "3.22.0+"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            // Use assets from the share directory
+            assets.srcDirs = ["${project.rootDir}/../share"]
+        }
+    }
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.core:core:1.12.0'
+}

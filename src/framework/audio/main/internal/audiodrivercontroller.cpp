@@ -53,6 +53,10 @@
 #include "audio/driver/platform/web/webaudiodriver.h"
 #endif
 
+#ifdef Q_OS_ANDROID
+#include "audio/driver/platform/android/androidaudiodriver.h"
+#endif
+
 #include "log.h"
 
 using namespace muse;
@@ -113,6 +117,11 @@ IAudioDriverPtr AudioDriverController::createDriver(const std::string& name) con
     UNUSED(name);
     return std::shared_ptr<IAudioDriver>(new WebAudioDriver());
 #endif
+
+#ifdef Q_OS_ANDROID
+    UNUSED(name);
+    return std::make_shared<AndroidAudioDriver>();
+#endif
 }
 
 std::vector<std::string> AudioDriverController::availableAudioApiList() const
@@ -152,6 +161,11 @@ std::vector<std::string> AudioDriverController::availableAudioApiList() const
 
 #ifdef Q_OS_WASM
     names.push_back("WASM");
+    return names;
+#endif
+
+#ifdef Q_OS_ANDROID
+    names.push_back("OpenSL ES");
     return names;
 #endif
 }
